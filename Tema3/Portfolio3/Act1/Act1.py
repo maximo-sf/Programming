@@ -1,21 +1,32 @@
-pwd = input("Enter your password: ")
+# act01a_password.py
+pwd = input("Password: ")
 errors = []
 
 if len(pwd) < 8:
-    errors.append("Password must be at least 8 characters long")
+    errors.append("at least 8 characters")
 
-if not any(c.isupper() for c in pwd):
-    errors.append("Password must contain at least one uppercase letter")
+has_upper = False
+has_lower = False
+has_digit = False
 
-if not any(c.islower() for c in pwd):
-    errors.append("Password must contain at least one lowercase letter")
+for l in pwd:
+    if l.isupper():
+        has_upper = True
+    elif l.islower():
+        has_lower = True
+    elif l.isdigit():
+        has_digit = True
 
-if not any(c.isdigit() for c in pwd):
-    errors.append("Password must contain at least one digit")
+if not has_upper:
+    errors.append("not upper")
+if not has_lower:
+    errors.append("not lower ase letter")
+if not has_digit:
+    errors.append("not digit")
 
-if errors:
-    print("Password errors:")
-    for error in errors:
-        print(f" - {error}")
+if len(errors) == 0:
+    print("Valid password")
 else:
-    print("Password is valid!")
+    print("Invalid password. It needs:")
+    for e in errors:
+        print("-", e)
